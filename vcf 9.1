@@ -1,1 +1,14 @@
+Frequent ones
+--esx
+ esxcli vm process list
+ esxcli vm process kill --type=soft --world-id=2209573
 
+ --esx to nsx
+vmkping ++netstack=vxlan -c 3 172.16.34.253
+vmkping ++netstack=vxlan -c 3 172.27.13.11
+vmkping ++netstack=vxlan -c 3 -d -s 8972 172.27.13.11
+
+ --vyos
+set nat source rule 101 outbound-interface eth3
+set nat source rule 101 source address 10.102.0.0/16
+set nat source rule 101 translation address masquerade
