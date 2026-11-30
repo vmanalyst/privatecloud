@@ -12,3 +12,82 @@ vmkping ++netstack=vxlan -c 3 -d -s 8972 172.27.13.11
 set nat source rule 101 outbound-interface eth3
 set nat source rule 101 source address 10.102.0.0/16
 set nat source rule 101 translation address masquerade
+
+
+#removing failed components
+https://knowledge.broadcom.com/external/article/441333/scripted-components-cleanup-from-vcf-ope.html
+
+VCF_FLEET_FQDN="vcf-fleet01.ash.local"
+VCFMS_RUNTIME_FQDN="vcf-vsp01.ash.local"
+VCFMS_USERNAME="admin@vsp.local"
+VCFMS_PASSWORD='hUXET1aG*QOrWVc#uh*v'
+VCENTER_USERNAME="administrator@vsphere.local"
+VCENTER_PASSWORD='f@r5LqFtR#bz6O3$G8@9'
+
+#list all comonents and get id
+python3 cleanup_component.py list vsp-component --fleet-fqdn=${VCF_FLEET_FQDN} --vcf-services-runtime-fqdn=${VCFMS_RUNTIME_FQDN} --vcf-services-runtime-username=${VCFMS_USERNAME} --vcf-services-runtime-password=${VCFMS_PASSWORD}
+
+# To remove a specific component, run the following command and provide it with the component ID such as the example below which will runtime
+python3 cleanup_component.py delete vsp-component --fleet-fqdn=${VCF_FLEET_FQDN} --vcf-services-runtime-fqdn=${VCFMS_RUNTIME_FQDN} --vcf-services-runtime-username=${VCFMS_USERNAME} --vcf-services-runtime-password=${VCFMS_PASSWORD} --component-id=c28e4dc7-46c1-48dd-85da-3475ddace776
+
+
+
+dryrun
+
+root@sfo-nfs01:~# VCF_FLEET_FQDN="vcf-fleet01.ash.local"
+VCFMS_RUNTIME_FQDN="vcf-vsp01.ash.local"
+VCFMS_USERNAME="admin@vsp.local"
+VCFMS_PASSWORD='hUXET1aG*QOrWVc#uh*v'
+VCENTER_USERNAME="administrator@vsphere.local"
+VCENTER_PASSWORD='f@r5LqFtR#bz6O3$G8@9'
+
+
+Authenticating with VSP platform (vcf-vsp01.ash.local)...
+Authentication successful.
+Fetching VSP components from Fleet...
+
+Available VSP Components:
+---------------------------------------------------------------------------------------------------------------------------------                                                             ------------------------------------------------
+ID                                   | Type                        | Deployment | Version          | FQDN                                                                                              | VCF Services Runtime FQDN
+---------------------------------------------------------------------------------------------------------------------------------                                                             ------------------------------------------------
+243ff56a-575f-4564-a27f-a6d291e593c7 | VCF Automation              | VSP        | 9.1.0.0200.25556825 | vcf-auto01.ash.local                                                                              | vcf-auto01-sr.ash.local
+00dcbf34-c940-47c3-af30-bfab36ed0933 | Identity broker             | VSP        | 9.1.0.0100.25522734 | vcf-idb01.ash.local                                                                               | vcf-vsp01.ash.local
+74c4e8d5-f7aa-4e22-bc3e-34ca85842090 | Log management              | VSP        | 9.1.0.0400.25544947 | vcf-logs01.ash.local                                                                              | vcf-vsp01.ash.local
+c28e4dc7-46c1-48dd-85da-3475ddace776 | Real-time metrics           | VSP        | 9.1.0.0400.25544944 | sfo-vcfinst01.ash.local                                                                           | vcf-vsp01.ash.local
+ba3f4602-e83e-4f32-ae68-2b60f15ccdd4 | Real-time metrics store     | VSP        | 9.1.0.0200.25555874 | sfo-vcfinst01.ash.local                                                                           | vcf-vsp01.ash.local
+07336ebe-0ffd-4478-9f75-2eb6a6759f37 | Migration service engine    | VSP        | 9.1.0.0200.25556825 | N/A                                                                                               | vcf-auto01-sr.ash.local
+---------------------------------------------------------------------------------------------------------------------------------                                                             ------------------------------------------------
+root@sfo-nfs01:~#
+root@sfo-nfs01:~#
+root@sfo-nfs01:~# python3 cleanup_component.py delete vsp-component --fleet-fqdn=${VCF_FLEET_FQDN} --vcf-services-runtime-fqdn=${VCFMS_RUNTIME_FQDN} --vcf-services-runtime-username=${VCFMS_USERNAME} --vcf-services-runtime-password=${VCFMS_PASSWORD} --component-id=c28e4dc7-46c1-48dd-85da-3475ddace776
+Authenticating with VSP platform (vcf-vsp01.ash.local)...
+Authentication successful.
+
+About to delete component 'c28e4dc7-46c1-48dd-85da-3475ddace776' of type 'Real-time metrics' with fqdn sfo-vcfinst01.ash.local from the system?
+Proceed with deletion? (y/n): y
+
+Deleting component 'c28e4dc7-46c1-48dd-85da-3475ddace776' from Fleet...
+Delete task initiated (ID: 01a22ca7-4d62-7fad-b986-045610f39826)
+Waiting for task 01a22ca7-4d62-7fad-b986-045610f39826 to complete (timeout: 7200 seconds)...
+Task status: RUNNING | Elapsed time: 0s
+Task status: RUNNING | Elapsed time: 30s
+Task status: SUCCEEDED | Elapsed time: 60s
+Successfully deleted component 'c28e4dc7-46c1-48dd-85da-3475ddace776' from Fleet.
+Waiting 120 seconds before checking if component c28e4dc7-46c1-48dd-85da-3475ddace776 has been successfully deleted from Fleet...
+Component 'c28e4dc7-46c1-48dd-85da-3475ddace776' does not exist in Fleet (HTTP 404).
+Deleting component 'c28e4dc7-46c1-48dd-85da-3475ddace776' from VSP...
+Delete task initiated (ID: boqilkgljref5eaqvcjv2k46cy)
+Waiting for task boqilkgljref5eaqvcjv2k46cy to complete (timeout: 7200 seconds)...
+Task status: PENDING | Elapsed time: 0s
+Task status: RUNNING | Elapsed time: 30s
+Task status: RUNNING | Elapsed time: 60s
+Task status: RUNNING | Elapsed time: 90s
+Task status: RUNNING | Elapsed time: 120s
+Task status: RUNNING | Elapsed time: 150s
+Task status: RUNNING | Elapsed time: 180s
+Task status: RUNNING | Elapsed time: 210s
+Task status: RUNNING | Elapsed time: 240s
+Task status: RUNNING | Elapsed time: 270s
+Task status: RUNNING | Elapsed time: 300s
+Task status: RUNNING | Elapsed time: 330s
+Task status: RUNNING | Elapsed time: 360s
